@@ -1,0 +1,76 @@
+# Vault Radar v3 Configuration
+
+# Scan timing
+scan_interval_minutes: 5        # Full scan cycle
+regime_check_minutes: 15        # BTC regime reassessment
+universe_refresh_hours: 1       # Refresh pair list
+
+# Your watchlist (always gets priority analysis)
+watchlist:
+  - BTCUSDT
+  - ETHUSDT
+  - SOLUSDT
+  - BNBUSDT
+  - RENDERUSDT
+  - TAOUSDT
+  - INJUSDT
+  - SUIUSDT
+  - LINKUSDT
+  - AVAXUSDT
+  - NEARUSDT
+  - RUNEUSDT
+  - AAVEUSDT
+  - JUPUSDT
+
+# Screening thresholds
+screening:
+  min_24h_volume_usd: 1000000   # $1M minimum (Tier D cutoff)
+  volume_anomaly_multiplier: 2.0 # 2x average = anomaly
+  momentum_threshold_pct: 3.0    # 3% in 4h = momentum
+  btc_divergence_pct: 2.0        # 2% divergence from BTC
+  max_screened_pairs: 20          # Cap forwarded to analyzer
+
+# Analysis thresholds
+analysis:
+  min_setup_confidence: 55        # Below this = don't surface
+  min_actionable_confidence: 65   # Below this = WATCH, above = SETUP
+  max_setups_per_scan: 5          # ADHD-friendly limit
+  setup_expiry_hours: 4           # Auto-expire old setups
+
+# Deduplication
+dedup:
+  same_symbol_cooldown_hours: 4   # Same symbol can't re-alert for 4h
+  cooldown_override_events:       # Events that bypass cooldown:
+    - "new_bos"                   # New break of structure
+    - "price_at_level"            # Price reached a key level
+    - "volume_spike_300pct"       # Extreme volume (3x normal)
+
+# Regime behavior
+regime:
+  risk_off_action: "suppress_alts" # No alt setups during risk-off
+  transitional_modifier: 0.5       # Halve alt confidence in transitional
+
+# CT Intelligence (optional)
+ct_monitor:
+  enabled: false                   # Set to true when ready
+  scan_interval_minutes: 30
+  mention_decay_hours: 24
+  boost_points: 10                 # Added to confidence when CT + volume align
+
+# Notifications
+notifications:
+  desktop: true                    # OS notifications for SETUP tier
+  sound: false                     # Sound alerts
+  max_per_hour: 5                  # Rate limit
+
+# Notion integration (optional)
+notion:
+  enabled: false                   # Set to true and add token
+  token: ""                        # Notion integration token
+  trading_journal_db: "fab836e6-b349-41f5-a75a-058e2089a093"
+
+# Logging
+logging:
+  level: "INFO"                    # DEBUG for development
+  file: "vault_radar.log"
+  max_size_mb: 50
